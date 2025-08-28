@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h2>Daily mood check-in</h2>
+  <form method="post" class="form">
+    <label for="mood">Mood (1=low, 10=great)</label>
+    <input type="range" id="mood" name="mood" min="1" max="10" value="5" oninput="moodValue.textContent = this.value">
+    <div>Selected: <span id="moodValue">5</span></div>
+    <label for="note">Optional note</label>
+    <textarea id="note" name="note" rows="4" placeholder="What's on your mind?"></textarea>
+    <button class="button" type="submit">Save</button>
+  </form>
+</section>
+{% endblock %}
+

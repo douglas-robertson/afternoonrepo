@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <h2>Welcome</h2>
+  <p>Small steps build strong minds. Track your mood, write, and breathe.</p>
+  <div class="cta-row">
+    <a class="button" href="{{ url_for('checkin') }}">Mood check-in</a>
+    <a class="button secondary" href="{{ url_for('journal') }}">Open journal</a>
+  </div>
+</section>
+
+{% if recent_mood %}
+<section class="card">
+  <h3>Last check-in</h3>
+  <p>Mood: <strong>{{ recent_mood.mood }}</strong> on {{ recent_mood.created_at.strftime('%b %d, %Y %H:%M') }}</p>
+  {% if recent_mood.note %}<p>Note: {{ recent_mood.note }}</p>{% endif %}
+</section>
+{% endif %}
+

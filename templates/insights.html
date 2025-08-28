@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h2>Mood Trends</h2>
+  {% if values and labels %}
+    <canvas id="moodChart" height="120"></canvas>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      const ctx = document.getElementById('moodChart');
+      const chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: {{ labels|tojson }},
+          datasets: [{
+            label: 'Mood',
+            data: {{ values|tojson }},
+            borderColor: '#2563eb',
+            backgroundColor: 'rgba(37, 99, 235, 0.2)',
+            tension: 0.25,
+            fill: true
+          }]
+        },
+        options: {
+          scales: {
+            y: { suggestedMin: 1, suggestedMax: 10 }
+          }
+        }
+      });
+    </script>
+  {% else %}
+    <p>No data yet. Make a <a href="{{ url_for('checkin') }}">check-in</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}
+

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h2>Journal</h2>
+  <form method="post" class="form">
+    <label for="title">Title</label>
+    <input id="title" name="title" type="text" required>
+    <label for="content">Content</label>
+    <textarea id="content" name="content" rows="6" required></textarea>
+    <button class="button" type="submit">Add Entry</button>
+  </form>
+</section>
+
+<section class="list">
+  <h3>Recent Entries</h3>
+  {% for e in entries %}
+    <article class="entry">
+      <header>
+        <h4>{{ e.title }}</h4>
+        <small>{{ e.created_at.strftime('%b %d, %Y %H:%M') }}</small>
+      </header>
+      <p>{{ e.content }}</p>
+    </article>
+  {% else %}
+    <p>No entries yet.</p>
+  {% endfor %}
+  </section>
+{% endblock %}
+

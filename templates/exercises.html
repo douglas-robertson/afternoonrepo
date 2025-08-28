@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h2>Breathing Exercise</h2>
+  <p>Try box breathing: inhale 4s, hold 4s, exhale 4s, hold 4s. Follow the guide.</p>
+  <div id="breath" class="breath">
+    <div class="circle"></div>
+    <div class="instruction">Press start</div>
+  </div>
+  <div class="cta-row">
+    <button class="button" onclick="startBreathing()">Start</button>
+    <button class="button secondary" onclick="stopBreathing()">Stop</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Grounding Prompt</h2>
+  <p>5-4-3-2-1: Name 5 things you see, 4 you feel, 3 you hear, 2 you smell, 1 you taste.</p>
+</section>
+{% endblock %}
+
